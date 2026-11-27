@@ -56,6 +56,8 @@
   .badge { display: inline-block; transition: transform .2s; }
   .badge:hover { transform: translateY(-2px) scale(1.03); }
   .badge img { height: 56px; width: auto; display: block; }
+  .badges { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+  @media (max-width: 440px) { .badges { gap: 10px; } .badge img { height: 46px; } }
   .scroll-cue { margin-top: 8px; width: 22px; height: 34px; border: 2px solid rgba(246,234,216,.45); border-radius: 12px; position: relative; }
   .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px;
     border-radius: 2px; background: var(--cream); animation: cue 1.8s ease-in-out infinite; }
@@ -145,7 +147,7 @@
   <div class="hero-inner">
     <img class="logo" src="img/logo.webp" alt="Serenity Rising" width="760" height="843">
     <p class="tag gothic">Summon heroes. Slay bosses.</p>
-    <a class="badge" href="https://apps.apple.com/app/id6829385460"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a>
+    <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6829385460"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.shobel.idlerpg"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a></div>
     <a href="#play" class="scroll-cue" aria-label="Scroll down"></a>
   </div>
 </section>
@@ -182,8 +184,8 @@
 
 <section class="cta" id="get">
   <img class="icon" src="img/icon.webp" alt="" width="112" height="112">
-  <h2 class="gothic">Play free on iPhone</h2>
-  <a class="badge" href="https://apps.apple.com/app/id6829385460"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a>
+  <h2 class="gothic">Play free on iPhone and Android</h2>
+  <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6829385460"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.shobel.idlerpg"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a></div>
 </section>
 
 <footer>
