@@ -147,7 +147,7 @@
   <div class="hero-inner">
     <img class="logo" src="img/logo.webp" alt="Serenity Rising" width="760" height="843">
     <p class="tag gothic">Summon heroes. Slay bosses.</p>
-    <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6829385460"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.shobel.idlerpg"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a></div>
+    <div class="badges"><a class="badge" data-store="apple" href="https://apps.apple.com/app/id6829385460"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a><a class="badge" data-store="play" href="https://play.google.com/store/apps/details?id=com.shobel.idlerpg"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a></div>
     <a href="#play" class="scroll-cue" aria-label="Scroll down"></a>
   </div>
 </section>
@@ -185,7 +185,7 @@
 <section class="cta" id="get">
   <img class="icon" src="img/icon.webp" alt="" width="112" height="112">
   <h2 class="gothic">Play free on iPhone and Android</h2>
-  <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6829385460"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.shobel.idlerpg"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a></div>
+  <div class="badges"><a class="badge" data-store="apple" href="https://apps.apple.com/app/id6829385460"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a><a class="badge" data-store="play" href="https://play.google.com/store/apps/details?id=com.shobel.idlerpg"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a></div>
 </section>
 
 <footer>
@@ -199,7 +199,13 @@
   </div>
 </footer>
 
+<script src="links.js"></script>
 <script>
+  // store badges carry where the visitor came from (links.js)
+  (function () {
+    var src = STORE.clean(new URLSearchParams(location.search).get('src'));
+    document.querySelectorAll('a[data-store]').forEach(function (a) { a.href = STORE[a.dataset.store](src); });
+  })();
   // embers rising past the sword
   (function () {
     var box = document.getElementById('embers'); if (!box) return;
