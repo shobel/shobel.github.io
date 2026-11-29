@@ -3,6 +3,7 @@
 // shobelgames.com            -> source "website"
 // shobelgames.com/?src=X     -> source X (letters, digits, _ and - only)
 // shobelgames.com/ig         -> source "instagram" (the Instagram bio link; phones go straight to their store)
+// shobelgames.com/tt         -> source "tiktok" (the TikTok bio link, same way)
 var STORE = (function () {
   var APPLE_PT = ""; // Apple provider token (App Store Connect > Analytics > Campaigns > Generate link: the pt= value)
   function clean(s) { s = String(s || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); return s || "website"; }
